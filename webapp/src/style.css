@@ -1,0 +1,39 @@
+.cb-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; padding: 24px; background: #070e18ac; font-family: var(--body-font, "Inter", sans-serif); }
+.cb-dialog { width: 100%; display: flex; flex-direction: column; overflow: auto; padding: 24px; border-radius: 14px; background: var(--center-channel-bg, #f8fafc); color: var(--center-channel-color, #1e293b); box-shadow: 0 20px 80px #0004; }
+.cb-dialog header, .cb-dialog nav, .cb-actions, .cb-list-heading, .cb-list-tools { display: flex; align-items: center; gap: 12px; }
+.cb-dialog header { margin-bottom: 24px; flex-wrap: wrap; }
+.cb-dialog h2 { margin: 6px 0 0; font-size: 26px; letter-spacing: -.5px; }
+.cb-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; opacity: .6; }
+.cb-hint { opacity: .6; font-size: 12px; margin-left: auto; }
+.cb-dialog button, .cb-dialog input, .cb-dialog textarea, .cb-dialog select { font: inherit; color: inherit; border: 1px solid #8b9bb34d; background: var(--center-channel-bg, #fff); border-radius: 7px; padding: 8px 12px; }
+.cb-dialog button { cursor: pointer; }
+.cb-dialog button:disabled { opacity: .45; cursor: not-allowed; }
+.cb-dialog :focus-visible { outline: 3px solid var(--button-bg, #3b82f6); outline-offset: 2px; }
+.cb-dialog nav { flex-wrap: wrap; margin-bottom: 20px; font-size: 13px; }
+.cb-status { margin-left: auto; opacity: .7; }
+.cb-columns { display: flex; gap: 18px; flex: 1; min-height: 280px; overflow-x: auto; align-items: flex-start; padding: 4px 2px 20px; }
+.cb-list { flex: 0 0 300px; background: #94a3b810; border: 1px solid #94a3b830; border-radius: 10px; padding: 14px; min-height: 200px; }
+.cb-list-heading h3 { font-size: 14px; margin: 0; }
+.cb-list-heading small { margin-left: auto; border-radius: 5px; background: #94a3b822; padding: 2px 6px; opacity: .7; }
+.cb-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.cb-dot-1 { background: #e4ab45; } .cb-dot-2 { background: #49ae90; }
+.cb-list-tools { margin: 10px 0 14px; gap: 8px; }
+.cb-list-tools button { font-size: 10px; padding: 4px 6px; background: transparent; }
+.cb-card { display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; margin: 8px 0; padding: 14px !important; box-shadow: 0 2px 4px #00000009; overflow-wrap: anywhere; }
+.cb-card[draggable=true] { cursor: grab; }
+.cb-card strong { font-size: 14px; font-weight: 600; }
+.cb-card span { font-size: 12px; opacity: .7; white-space: pre-wrap; }
+.cb-card small { font-size: 10px; opacity: .5; }
+.cb-empty { font-size: 12px; opacity: .45; text-align: center; padding: 20px 0; }
+.cb-add { width: 100%; background: transparent !important; border-style: dashed !important; text-align: left; margin-top: 8px; font-size: 12px !important; }
+.cb-dialog footer { padding-top: 16px; font-size: 11px; opacity: .5; border-top: 1px solid #94a3b833; }
+.cb-editor { max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid #94a3b84d; border-radius: 10px; margin-bottom: 20px; box-sizing: border-box; }
+.cb-editor h3 { margin: 0; font-size: 16px; }
+.cb-editor label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.cb-field { display: flex; flex-direction: column; gap: 6px; }
+.cb-editor textarea { min-height: 90px; resize: vertical; }
+.cb-actions { flex-wrap: wrap; }
+.cb-error, .cb-confirm { border: 1px solid #be554d; background: #be554d15; border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+.cb-confirm button { margin-right: 8px; }
+.cb-danger { color: #c64d45 !important; margin-left: auto; }
+@media (max-width: 600px) { .cb-overlay { padding: 4px; } .cb-dialog { padding: 16px; } .cb-hint { display: none; } .cb-dialog header > button { margin-left: auto; } .cb-list { flex-basis: 260px; } }
