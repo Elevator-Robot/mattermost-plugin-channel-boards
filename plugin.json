@@ -2,8 +2,12 @@
   "id": "com.elevatorrobot.channel-boards",
   "name": "Channel Boards",
   "description": "Self-hosted task boards with channel-based access. No external service required.",
-  "version": "0.1.1",
-  "min_server_version": "10.7.0",
+  "version": "0.1.2",
+  "homepage_url": "https://github.com/Elevator-Robot/mattermost-plugin-channel-boards",
+  "support_url": "https://github.com/Elevator-Robot/mattermost-plugin-channel-boards/issues",
+  "release_notes_url": "https://github.com/Elevator-Robot/mattermost-plugin-channel-boards/releases",
+  "icon_path": "assets/icon.svg",
+  "min_server_version": "11.7.0",
   "server": {"executables": {"linux-amd64": "server/dist/plugin-linux-amd64", "linux-arm64": "server/dist/plugin-linux-arm64"}},
   "webapp": {"bundle_path": "webapp/dist/main.js"}
 }

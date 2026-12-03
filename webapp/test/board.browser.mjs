@@ -19,6 +19,7 @@ test('native board: creation, editing, moves, conflicts, lists, deletion, narrow
             if (new URL(req.url()).pathname === '/') return route.fulfill({contentType: 'text/html', body: '<html><body><button id="launch">Open board</button><div id="root"></div></body></html>'});
             if (new URL(req.url()).pathname === '/api/v4/posts/source-post') return route.fulfill({json: {id: 'source-post', channel_id: channel, message: 'A task from our conversation'}});
             if (req.method() === 'POST') {
+                assert.equal(req.headers()['x-csrf-token'], 'synthetic-csrf');
                 const a = req.postDataJSON();
                 if (failNext) {
                     failNext = false;
@@ -38,6 +39,7 @@ test('native board: creation, editing, moves, conflicts, lists, deletion, narrow
             return route.fulfill({json: board});
         });
         await page.goto('http://boards.test/');
+        await page.evaluate(() => {document.cookie = 'MMCSRF=synthetic-csrf; Path=/; SameSite=Lax';});
         const host = await build({
             stdin: {contents: `import React from 'react'; import ReactDOM from 'react-dom';
                 window.React = React;

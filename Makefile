@@ -1,17 +1,26 @@
 GO ?= go
-ID = com.elevatorrobot.channel-boards
+JS_DIR := $(shell test -f webapp/package.json && echo webapp || echo .)
+JS_TEST := $(shell test -f webapp/package.json && echo test:browser || echo test)
 
-.PHONY: test dist
+.PHONY: all setup test security dist
+all: dist
+
+setup:
+	cd $(JS_DIR) && npm ci
+
 test:
-	$(GO) test ./server/...
-	cd webapp && npm run test:browser
+	node scripts/check-manifest.mjs
+	test -z "$$($(GO) fmt ./server/...)"
+	$(GO) vet ./server/...
+	$(GO) test -race ./server/...
+	cd $(JS_DIR) && npm run $(JS_TEST)
+
+security:
+	$(GO) run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+	cd $(JS_DIR) && npm audit --audit-level=high
+	$(GO) run github.com/zricethezav/gitleaks/v8@v8.24.3 git --no-banner --redact
 
 dist:
-	cd webapp && npm ci && npm run build
-	mkdir -p server/dist dist/$(ID)/server/dist dist/$(ID)/webapp/dist
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) build -trimpath -o server/dist/plugin-linux-amd64 ./server
-	CGO_ENABLED=0 GOOS=linux GOARCH=arm64 $(GO) build -trimpath -o server/dist/plugin-linux-arm64 ./server
-	cp plugin.json dist/$(ID)/
-	cp server/dist/plugin-linux-* dist/$(ID)/server/dist/
-	cp webapp/dist/main.js dist/$(ID)/webapp/dist/
-	tar -czf dist/$(ID)-0.1.1.tar.gz -C dist $(ID)
+	node scripts/check-manifest.mjs
+	cd $(JS_DIR) && npm run build
+	GO="$(GO)" node scripts/package.mjs

@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import styles from './style.css';
+import {writeHeaders} from './http';
 
 const id = 'com.elevatorrobot.channel-boards';
 const openEvent = `${id}:open`;
@@ -8,7 +9,7 @@ async function request(channelID, action, signal) {
     const response = await fetch(`${window.basename || ''}/plugins/${id}/api/boards/${channelID}`, {
         method: action ? 'POST' : 'GET',
         credentials: 'same-origin',
-        headers: {'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
+        headers: writeHeaders(),
         body: action ? JSON.stringify(action) : undefined,
         signal,
     });
